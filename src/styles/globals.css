@@ -1,0 +1,305 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-ivory: #F3EBDD;
+  --color-cream: #FCF9F3;
+  --color-burgundy: #722F3D;
+  --color-burgundy-dark: #57212D;
+  --color-gold: #D7B98E;
+  --color-gold-deep: #B9935E;
+  --color-sage: #A9B9A5;
+  --color-blush: #E8C7C5;
+  --color-charcoal: #292624;
+  --color-charcoal-soft: #4F4944;
+}
+
+:root {
+  /* Core Brand Palette */
+  --bg-ivory: #F3EBDD;
+  --bg-cream: #FCF9F3;
+  --accent-burgundy: #722F3D;
+  --accent-burgundy-hover: #5A222E;
+  --accent-gold: #D7B98E;
+  --accent-gold-muted: rgba(215, 185, 142, 0.35);
+  --accent-sage: #A9B9A5;
+  --accent-blush: #E8C7C5;
+  --text-charcoal: #292624;
+  --text-muted: #5C544E;
+
+  /* Spacing & Radius */
+  --section-py: clamp(4.5rem, 8vw, 7.5rem);
+  --container-max: 80rem;
+  --radius-card: 1.125rem;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-editorial: 0 24px 60px -24px rgba(41, 38, 36, 0.16);
+  --shadow-card: 0 14px 36px -18px rgba(41, 38, 36, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-cream);
+  color: var(--text-charcoal);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-cream);
+  color: var(--text-charcoal);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-serif);
+  letter-spacing: -0.015em;
+}
+
+/* Editorial Utility Classes */
+.editorial-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  background-color: var(--accent-burgundy);
+  color: var(--bg-cream);
+  border: 1px solid var(--accent-burgundy);
+  border-radius: var(--radius-pill);
+  padding: 0.875rem 1.85rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 280ms ease,
+    box-shadow 280ms ease;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-burgundy-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -10px rgba(114, 47, 61, 0.45);
+}
+
+.btn-primary:focus-visible,
+.btn-outline-light:focus-visible,
+.btn-outline-dark:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+
+.btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  background-color: rgba(252, 249, 243, 0.08);
+  backdrop-filter: blur(8px);
+  color: var(--bg-cream);
+  border: 1px solid rgba(215, 185, 142, 0.65);
+  border-radius: var(--radius-pill);
+  padding: 0.875rem 1.85rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 280ms ease,
+    border-color 280ms ease;
+  cursor: pointer;
+}
+
+.btn-outline-light:hover {
+  background-color: rgba(215, 185, 142, 0.22);
+  border-color: var(--accent-gold);
+  transform: translateY(-2px);
+}
+
+.btn-outline-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  background-color: transparent;
+  color: var(--accent-burgundy);
+  border: 1px solid rgba(114, 47, 61, 0.35);
+  border-radius: var(--radius-pill);
+  padding: 0.825rem 1.75rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 280ms ease,
+    color 280ms ease,
+    border-color 280ms ease;
+  cursor: pointer;
+}
+
+.btn-outline-dark:hover {
+  background-color: var(--accent-burgundy);
+  border-color: var(--accent-burgundy);
+  color: var(--bg-cream);
+  transform: translateY(-2px);
+}
+
+.monastra-card {
+  background-color: var(--bg-cream);
+  border: 1px solid rgba(215, 185, 142, 0.35);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms ease;
+}
+
+.monastra-card:hover {
+  border-color: var(--accent-gold);
+  box-shadow: var(--shadow-editorial);
+}
+
+/* Atmospheric Himalayan Mist Animation */
+@keyframes mistDrift {
+  0% {
+    transform: translate3d(-4%, 0, 0) scale(1);
+    opacity: 0.34;
+  }
+  50% {
+    transform: translate3d(4%, -1.5%, 0) scale(1.05);
+    opacity: 0.52;
+  }
+  100% {
+    transform: translate3d(-4%, 0, 0) scale(1);
+    opacity: 0.34;
+  }
+}
+
+@keyframes mistDriftReverse {
+  0% {
+    transform: translate3d(5%, 0, 0) scale(1.04);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(-4%, 1%, 0) scale(1);
+    opacity: 0.42;
+  }
+  100% {
+    transform: translate3d(5%, 0, 0) scale(1.04);
+    opacity: 0.25;
+  }
+}
+
+.hero-mist-layer-1 {
+  animation: mistDrift 22s ease-in-out infinite;
+}
+
+.hero-mist-layer-2 {
+  animation: mistDriftReverse 28s ease-in-out infinite;
+}
+
+/* Flower Petal Keyframes (lightweight GPU-composited) */
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--petal-opacity, 0.72);
+  }
+  85% {
+    opacity: var(--petal-opacity, 0.65);
+  }
+  100% {
+    transform: translate3d(var(--petal-drift, 48px), 108vh, 0) rotate(var(--petal-rotate, 260deg));
+    opacity: 0;
+  }
+}
+
+@keyframes petalSway {
+  0%, 100% {
+    margin-left: 0px;
+  }
+  50% {
+    margin-left: var(--petal-sway, 22px);
+  }
+}
+
+.petal-falling {
+  animation:
+    petalFall var(--petal-duration, 16s) linear var(--petal-delay, 0s) infinite,
+    petalSway var(--sway-duration, 5.5s) ease-in-out var(--petal-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+/* Leaflet Custom Styling for Editorial Map */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background-color: #E9E2D4;
+}
+
+.monastra-map-popup .leaflet-popup-content-wrapper {
+  background-color: var(--bg-cream);
+  color: var(--text-charcoal);
+  border: 1px solid rgba(215, 185, 142, 0.7);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px -15px rgba(41, 38, 36, 0.3);
+  padding: 2px;
+}
+
+.monastra-map-popup .leaflet-popup-tip {
+  background-color: var(--bg-cream);
+  border: 1px solid rgba(215, 185, 142, 0.6);
+}
+
+.monastra-map-popup .leaflet-popup-close-button {
+  color: var(--text-muted);
+  padding: 8px 10px 0 0;
+}
+
+.leaflet-control-zoom a {
+  background-color: var(--bg-cream) !important;
+  color: var(--text-charcoal) !important;
+  border-color: rgba(215, 185, 142, 0.55) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: var(--bg-ivory) !important;
+  color: var(--accent-burgundy) !important;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-mist-layer-1,
+  .hero-mist-layer-2,
+  .petal-falling {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+
+  .btn-primary,
+  .btn-outline-light,
+  .btn-outline-dark,
+  .monastra-card {
+    transition: none !important;
+  }
+}
